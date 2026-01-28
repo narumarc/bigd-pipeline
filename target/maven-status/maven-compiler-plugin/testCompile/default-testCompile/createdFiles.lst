@@ -1,5 +1,0 @@
-com/pipeline/unit/IngestDataUseCaseTest.class
-com/pipeline/unit/StoreDataUseCaseTest.class
-com/pipeline/unit/TransformDataUseCaseTest.class
-com/pipeline/integration/KafkaIntegrationTest.class
-com/pipeline/integration/SparkIntegrationTest.class
