@@ -1,0 +1,30 @@
+FROM eclipse-temurin:17-jre-alpine
+
+LABEL maintainer="pipeline-team@example.com"
+LABEL description="Big Data Pipeline - Clean Architecture"
+
+# Install dependencies
+RUN apk add --no-cache bash curl
+
+# Create app directory
+WORKDIR /app
+
+# Copy the JAR file
+COPY target/bigdata-pipeline-1.0.0.jar app.jar
+
+# Copy configuration
+COPY src/main/resources/application.yml application.yml
+
+# Set environment variables
+ENV JAVA_OPTS="-Xmx2g -Xms512m"
+ENV ENVIRONMENT="production"
+
+# Expose metrics port (if using Prometheus)
+EXPOSE 8080
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
+  CMD curl -f http://localhost:8080/health || exit 1
+
+# Run the application
+ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]

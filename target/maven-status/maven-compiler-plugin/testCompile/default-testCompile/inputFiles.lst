@@ -1,0 +1,5 @@
+/home/narisoa/LocInstall/JavaPipe/bigdata-pipeline/src/test/java/com/pipeline/unit/StoreDataUseCaseTest.java
+/home/narisoa/LocInstall/JavaPipe/bigdata-pipeline/src/test/java/com/pipeline/unit/IngestDataUseCaseTest.java
+/home/narisoa/LocInstall/JavaPipe/bigdata-pipeline/src/test/java/com/pipeline/integration/SparkIntegrationTest.java
+/home/narisoa/LocInstall/JavaPipe/bigdata-pipeline/src/test/java/com/pipeline/unit/TransformDataUseCaseTest.java
+/home/narisoa/LocInstall/JavaPipe/bigdata-pipeline/src/test/java/com/pipeline/integration/KafkaIntegrationTest.java

@@ -1,0 +1,39 @@
+stages:
+  - build
+  - test
+  - test-integration
+  - package
+  - deploy
+
+variables:
+  MAVEN_OPTS: "-Dmaven.repo.local=.m2/repository"
+  MAVEN_CLI_OPTS: "--batch-mode --errors --fail-at-end --show-version"
+
+# Unit tests (no Docker required)
+unit-tests:
+  stage: test
+  image: maven:3.9-eclipse-temurin-17
+  script:
+    - mvn $MAVEN_CLI_OPTS test -P no-docker
+  artifacts:
+    reports:
+      junit:
+        - target/surefire-reports/TEST-*.xml
+
+# Integration tests (requires Docker)
+integration-tests:
+  stage: test-integration
+  image: maven:3.9-eclipse-temurin-17
+  services:
+    - docker:dind
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    DOCKER_AVAILABLE: "true"
+  script:
+    - mvn $MAVEN_CLI_OPTS test -P with-docker -DDOCKER_AVAILABLE=true
+  allow_failure: true  # Don't fail pipeline if integration tests fail
+  artifacts:
+    reports:
+      junit:
+        - target/failsafe-reports/TEST-*.xml
