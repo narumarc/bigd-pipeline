@@ -4,16 +4,19 @@ import com.pipeline.domain.models.DataRecord;
 import com.pipeline.domain.ports.DataIngestionPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired; 
+import org.springframework.stereotype.Service; 
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
+@Service  
 public class IngestDataUseCase {
     private static final Logger logger = LoggerFactory.getLogger(IngestDataUseCase.class);
     private final DataIngestionPort ingestionPort;
     private final DataValidationService validationService;
-
+ @Autowired
     public IngestDataUseCase(DataIngestionPort ingestionPort, 
                             DataValidationService validationService) {
         this.ingestionPort = ingestionPort;

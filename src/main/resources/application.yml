@@ -2,6 +2,16 @@ pipeline:
   name: "BigDataPipeline"
   version: "1.0.0"
   environment: ${ENVIRONMENT:development}
+server:
+  port: 8082
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: bigdata-pipeline
+  main:
+    allow-bean-definition-overriding: true  
 
 kafka:
   bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
@@ -50,3 +60,11 @@ logging:
     com.pipeline: INFO
     org.apache.spark: WARN
     org.apache.kafka: WARN
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always

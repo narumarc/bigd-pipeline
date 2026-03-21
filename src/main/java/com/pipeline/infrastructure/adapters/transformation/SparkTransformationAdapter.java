@@ -2,13 +2,19 @@ package com.pipeline.infrastructure.adapters.transformation;
 
 import com.pipeline.domain.models.DataRecord;
 import com.pipeline.domain.ports.DataTransformationPort;
+import com.pipeline.infrastructure.config.SparkConfig; 
 import org.apache.spark.api.java.JavaRDD;
 import org.apache.spark.api.java.JavaSparkContext;
+import org.apache.spark.api.java.function.Function;
 import org.apache.spark.sql.SparkSession;
+import org.springframework.beans.factory.annotation.Autowired;  
+import org.springframework.stereotype.Component;  
 
+import java.io.Serializable;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+@Component 
 public class SparkTransformationAdapter implements DataTransformationPort {
     private final SparkSession spark;
     private final JavaSparkContext sc;
@@ -20,7 +26,18 @@ public class SparkTransformationAdapter implements DataTransformationPort {
             .getOrCreate();
         this.sc = new JavaSparkContext(spark.sparkContext());
     }
-
+ @Autowired
+    public SparkTransformationAdapter(SparkConfig sparkConfig) {
+        initializeSpark(sparkConfig.getAppName(), sparkConfig.getMaster());
+    }
+     private void initializeSpark(String appName, String master) {
+        this.spark = SparkSession.builder()
+            .appName(appName)
+            .master(master)
+            .config("spark.serializer", "org.apache.spark.serializer.KryoSerializer")
+            .getOrCreate();
+        this.sc = new JavaSparkContext(spark.sparkContext());
+    }
     @Override
     public List<DataRecord> transformBatch(List<DataRecord> records) {
         JavaRDD<DataRecord> rdd = sc.parallelize(records);
